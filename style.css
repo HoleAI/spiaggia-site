@@ -1,0 +1,139 @@
+:root {
+  --sand: #f0e68c;
+  --sea: #0077be;
+  --sky: #87CEEB;
+  --umbrella: #ff6b6b;
+  --free: #51cf66;
+  --occupied: #ff6b6b;
+  --text: #333;
+  --bg: #f9f9f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sand) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 20px;
+}
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  padding: 30px;
+}
+h1 { text-align: center; margin-bottom: 30px; color: var(--sea); }
+h2 { margin-bottom: 15px; color: #555; font-size: 1.2rem; }
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30px;
+}
+.stat-box {
+  background: var(--sand);
+  padding: 15px 25px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #e6d5a7;
+}
+.stat-box strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--sea);
+  margin-top: 5px;
+}
+
+/* Form */
+.prenotazione {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.form-row label {
+  width: 200px;
+  font-weight: 600;
+}
+.form-row input, .form-row select {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+button[type="submit"] {
+  background: var(--sea);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+button[type="submit"]:hover { background: #005a8c; }
+
+/* Griglia */
+.griglia-schiarita { margin-bottom: 30px; }
+#griglia {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 6px;
+  margin-top: 15px;
+}
+.ombrellone {
+  aspect-ratio: 1;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: default;
+  transition: transform 0.2s;
+}
+.ombrellone.free { background: var(--free); color: #1b7c34; border-color: #93cc96; }
+.ombrellone.occupied { background: var(--occupied); color: white; border-color: #ff8787; }
+.ombrellone:hover:not(.occupied) { transform: scale(1.05); }
+
+/* Etichette file */
+.fila-label {
+  grid-column: 1 / -1;
+  font-weight: bold;
+  color: var(--sea);
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+}
+.fila-label:first-child { margin-top: 0; }
+
+/* Pulsante pulisci */
+.actions { text-align: center; margin-top: 20px; }
+.btn-danger {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn-danger:hover { background: #c82333; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-row { flex-direction: column; align-items: stretch; }
+  .form-row label { width: auto; margin-bottom: 5px; }
+  #griglia { grid-template-columns: repeat(5, 1fr); }
+}

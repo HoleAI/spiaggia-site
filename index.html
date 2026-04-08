@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestione Stabilimento Balneare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🏖️ Gestione Postazioni Spiaggia</h1>
+
+    <!-- Statistiche -->
+    <div class="stats">
+      <div class="stat-box">
+        <span>Postazioni libere:</span>
+        <strong id="libere">60</strong>
+      </div>
+      <div class="stat-box">
+        <span>Guadagno totale:</span>
+        <strong id="guadagno">0 €</strong>
+      </div>
+    </div>
+
+    <!-- Form Prenotazione -->
+    <div class="prenotazione">
+      <h2>Prenota una postazione</h2>
+      <form id="formPrenota">
+        <div class="form-row">
+          <label>Fila:</label>
+          <select id="fila" required>
+            <option value="1">Fila 1 (20€)</option>
+            <option value="2">Fila 2 (15€)</option>
+            <option value="3">Fila 3 (12€)</option>
+            <option value="4">Fila 4 (10€)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Posizione (1-15):</label>
+          <input type="number" id="posizione" min="1" max="15" required>
+        </div>
+        <div class="form-row">
+          <label>Lettini aggiuntivi (5€ ciascuno):</label>
+          <input type="number" id="lettini" min="0" max="10" value="0">
+        </div>
+        <button type="submit">Prenota</button>
+      </form>
+    </div>
+
+    <!-- Griglia Ombrelloni -->
+    <div class="griglia-schiarita">
+      <h2>Mappa delle postazioni</h2>
+      <div id="griglia"></div>
+    </div>
+
+    <!-- Pulisci tutto -->
+    <div class="actions">
+      <button id="btnPulisci" class="btn-danger">🔥 Libera tutte le postazioni</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
